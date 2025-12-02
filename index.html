@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ tính PMP – Bộ đội Công binh</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal show">
+    <div class="modal-content animate">
+        <h2>Đăng nhập hệ thống</h2>
+
+        <label>Tài khoản</label>
+        <input id="login_user" type="text" placeholder="Nhập tên đăng nhập">
+
+        <label>Mật khẩu</label>
+        <input id="login_pass" type="password" placeholder="Nhập mật khẩu">
+
+        <button class="btn primary" id="loginBtn">Đăng nhập</button>
+
+        <p class="note">© Bộ môn vượt sông – TSQ Công Binh</p>
+    </div>
+</div>
+
+<header class="header">
+    <div class="logo-block">
+        <img src="logo.png" class="logo-img">
+        <div>
+            <h1>Công cụ tính toán thời gian vượt sông</h1>
+            <p>Bộ môn vượt sông – TSQ Công Binh</p>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- TAB BUTTONS -->
+    <div class="tab-bar">
+        <button class="tab-btn active" data-tab="tab1">Phà PMP</button>
+        <button class="tab-btn" data-tab="tab2">Cầu PMP</button>
+        <button class="tab-btn" data-tab="tab3">Đổ bộ</button>
+        <button class="tab-btn" data-tab="tab4">Thiết kế cầu</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="tab1" class="tab-content active">
+        <h2>Vượt sông bằng phà PMP</h2>
+
+        <div class="grid">
+            <div>
+                <label>Chiều rộng sông B (m)</label>
+                <input id="pha_B" type="number">
+
+                <label>Vận tốc phà Vx (m/phút)</label>
+                <input id="pha_Vx" type="number">
+
+                <label>Vận tốc dòng Vn (m/s)</label>
+                <input id="pha_Vn" type="number">
+            </div>
+
+            <div>
+                <label>Thời gian chất/dỡ t (phút)</label>
+                <input id="pha_t" type="number">
+
+                <label>Tải trọng PMP (Tấn)</label>
+                <input id="pha_Pp" type="number">
+
+                <label>Số phà PMP</label>
+                <input id="pha_np" type="number">
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>Danh sách xe</h3>
+        <div id="pha_vehicle_box"></div>
+        <button class="btn add" id="pha_add_vehicle">+ Thêm xe</button>
+
+        <div class="btn-group">
+            <button class="btn primary" id="pha_calc">Tính</button>
+            <button class="btn" id="pha_check">Kiểm tra thời gian yêu cầu</button>
+            <button class="btn danger" id="pha_reset">Reset</button>
+        </div>
+
+        <pre class="result" id="pha_result"></pre>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab2" class="tab-content">
+        <h2>Vượt cầu PMP</h2>
+
+        <div class="grid">
+            <div>
+                <label>Loại cầu</label>
+                <select id="cau_bridge_type">
+                    <option value="20">Cầu 20T</option>
+                    <option value="60" selected>Cầu 60T</option>
+                </select>
+
+                <label>Vận tốc (km/h)</label>
+                <input id="cau_Vx" type="number">
+            </div>
+
+            <div>
+                <label>Số cầu</label>
+                <input id="cau_n" type="number">
+
+                <label>Thời gian yêu cầu (phút)</label>
+                <input id="cau_Tyc" type="number">
+            </div>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr><th>Loại xe</th><th>Tải trọng</th><th>Số lượng</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Bánh xích</td>
+                        <td><input id="cau_w_xich" type="number"></td>
+                        <td><input id="cau_q_xich" type="number"></td>
+                    </tr>
+                    <tr>
+                        <td>Bánh lốp</td>
+                        <td><input id="cau_w_lop" type="number"></td>
+                        <td><input id="cau_q_lop" type="number"></td>
+                    </tr>
+                    <tr>
+                        <td>Rơ mooc</td>
+                        <td><input id="cau_w_romoc" type="number"></td>
+                        <td><input id="cau_q_romoc" type="number"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn primary" id="cau_calc_T">Tính thời gian</button>
+            <button class="btn" id="cau_calc_Vx">Tính vận tốc</button>
+            <button class="btn danger" id="cau_reset">Reset</button>
+        </div>
+
+        <pre class="result" id="cau_result"></pre>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab3" class="tab-content">
+        <h2>Vượt sông đổ bộ</h2>
+
+        <div class="grid">
+            <div>
+                <label>Chiều rộng Bs (m)</label>
+                <input id="db_Bs" type="number">
+
+                <label>Vận tốc VG (m/phút)</label>
+                <input id="db_VG" type="number">
+            </div>
+
+            <div>
+                <label>Vận tốc dòng Vn (m/s)</label>
+                <input id="db_Vn" type="number">
+
+                <label>Thời gian chất/dỡ t (phút)</label>
+                <input id="db_t" type="number">
+            </div>
+        </div>
+
+        <h3>Phương tiện bảo đảm</h3>
+        <div class="table-scroll">
+            <table>
+                <thead><tr><th>Loại PT</th><th>Số lượng</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><select id="db_pt_0">
+                            <option value=""></option>
+                            <option value="Phà GSP">Phà GSP</option>
+                            <option value="Xe PTS">Xe PTS</option>
+                            <option value="Xe PTS có mooc PKP">PTS + PKP</option>
+                        </select></td>
+                        <td><input id="db_pt_n_0" type="number"></td>
+                    </tr>
+
+                    <tr>
+                        <td><select id="db_pt_1">
+                            <option value=""></option>
+                            <option value="Phà GSP">Phà GSP</option>
+                            <option value="Xe PTS">Xe PTS</option>
+                            <option value="Xe PTS có mooc PKP">PTS + PKP</option>
+                        </select></td>
+                        <td><input id="db_pt_n_1" type="number"></td>
+                    </tr>
+
+                    <tr>
+                        <td><select id="db_pt_2">
+                            <option value=""></option>
+                            <option value="Phà GSP">Phà GSP</option>
+                            <option value="Xe PTS">Xe PTS</option>
+                            <option value="Xe PTS có mooc PKP">PTS + PKP</option>
+                        </select></td>
+                        <td><input id="db_pt_n_2" type="number"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>BKKT cần qua sông</h3>
+        <div class="table-scroll">
+            <table>
+                <thead><tr><th>Loại</th><th>Số lượng</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><select id="db_bkkt_0">
+                            <option value=""></option>
+                            <option value="Xe bánh xích">Bánh xích</option>
+                            <option value="Xe bánh lốp">Bánh lốp</option>
+                            <option value="Pháo">Pháo</option>
+                            <option value="Xe kéo pháo">Xe kéo pháo</option>
+                        </select></td>
+                        <td><input id="db_bkkt_n_0" type="number"></td>
+                    </tr>
+
+                    <tr>
+                        <td><select id="db_bkkt_1">
+                            <option value=""></option>
+                            <option value="Xe bánh xích">Bánh xích</option>
+                            <option value="Xe bánh lốp">Bánh lốp</option>
+                            <option value="Pháo">Pháo</option>
+                            <option value="Xe kéo pháo">Xe kéo pháo</option>
+                        </select></td>
+                        <td><input id="db_bkkt_n_1" type="number"></td>
+                    </tr>
+
+                    <tr>
+                        <td><select id="db_bkkt_2">
+                            <option value=""></option>
+                            <option value="Xe bánh xích">Bánh xích</option>
+                            <option value="Xe bánh lốp">Bánh lốp</option>
+                            <option value="Pháo">Pháo</option>
+                            <option value="Xe kéo pháo">Xe kéo pháo</option>
+                        </select></td>
+                        <td><input id="db_bkkt_n_2" type="number"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <label>Thời gian yêu cầu (phút)</label>
+        <input id="db_Tyc" type="number">
+
+        <div class="btn-group">
+            <button class="btn primary" id="db_calc">Tính</button>
+            <button class="btn" id="db_calc_add">Tính bổ sung</button>
+            <button class="btn danger" id="db_reset">Reset</button>
+        </div>
+
+        <pre class="result" id="db_result"></pre>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab4" class="tab-content">
+        <h2>Thiết kế cầu PMP</h2>
+
+        <div class="grid">
+            <div>
+                <label>Chiều rộng sông (m)</label>
+                <input id="tk_B" type="number">
+
+                <label>Vận tốc dòng (m/s)</label>
+                <input id="tk_V" type="number">
+
+                <label>Cao độ đặt mố Tả ngạn</label>
+                <input id="tk_mTN" type="number">
+            </div>
+
+            <div>
+                <label>Cao độ đặt mố Hữu ngạn</label>
+                <input id="tk_mHN" type="number">
+            </div>
+        </div>
+
+        <h3>Bờ Tả ngạn</h3>
+        <table class="table-scroll" id="tk_tn_table"></table>
+        <button class="btn add" id="tk_add_tn">+ Thêm mốc</button>
+
+        <h3>Bờ Hữu ngạn</h3>
+        <table class="table-scroll" id="tk_hn_table"></table>
+        <button class="btn add" id="tk_add_hn">+ Thêm mốc</button>
+
+        <div class="btn-group">
+            <button class="btn primary" id="tk_calc">Tính</button>
+            <button class="btn danger" id="tk_reset">Reset</button>
+        </div>
+
+        <pre class="result" id="tk_result"></pre>
+    </section>
+
+</div>
+
+<!-- JS -->
+<script src="app.js"></script>
+</body>
+</html>

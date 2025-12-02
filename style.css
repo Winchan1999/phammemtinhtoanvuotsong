@@ -1,0 +1,206 @@
+body {
+    background: #0b1d12;
+    color: #fff;
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.header {
+    background: #124d27;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #ffd70055;
+}
+.logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 8px #0006;
+}
+
+.logo-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-circle {
+    width: 42px;
+    height: 42px;
+    background: #ffd700;
+    color: #8b0000;
+    font-size: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+h1 {
+    margin: 0;
+}
+
+.container {
+    padding: 15px;
+}
+
+.tab-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.tab-btn {
+    background: #1d3f2b;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.tab-btn.active {
+    background: #28a745;
+}
+
+.tab-content {
+    display: none;
+    margin-top: 15px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.grid {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 700px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+button.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: #28a745;
+    color: white;
+}
+
+.btn.danger {
+    background: #b22222;
+    color: white;
+}
+
+.btn.add {
+    background: #125c3c;
+    color: white;
+}
+
+.btn-group {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 5px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 8px;
+    background: #153c26;
+    border: 1px solid #244e36;
+}
+
+pre.result {
+    background: #000a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    white-space: pre-wrap;
+}
+/* ===========================
+   LOGIN MODAL
+=========================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.35s ease;
+}
+
+.modal.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #112b1b;
+    padding: 25px;
+    border-radius: 12px;
+    width: 92%;
+    max-width: 380px;
+    text-align: center;
+    border: 2px solid #2ea86b;
+    box-shadow: 0 0 25px #0007;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #ffd700;
+}
+
+.modal-content input {
+    width: 100%;
+    margin: 8px 0 15px 0;
+}
+
+.modal-content .note {
+    margin-top: 10px;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.animate {
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from {transform: scale(0.85); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
